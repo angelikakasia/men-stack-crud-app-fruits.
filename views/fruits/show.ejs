@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title><%= fruit.name %></title>
+  </head>
+  <body>
+
+    <h1><%= fruit.name %></h1>
+
+    <% if (fruit.isReadyToEat) { %>
+      <p>This fruit is ready to eat!</p>
+    <% } else { %>
+      <p>This fruit is NOT ready to eat.</p>
+    <% } %>
+
+    <!-- DELETE BUTTON -->
+    <form action="/fruits/<%= fruit._id %>?_method=DELETE" method="POST">
+      <button type="submit">Delete <%= fruit.name %></button>
+    </form>
+
+    <!-- EDIT LINK -->
+    <a href="/fruits/<%= fruit._id %>/edit">Edit <%= fruit.name %></a>
+    <br />
+
+    <a href="/fruits">Back to Fruits</a>
+
+  </body>
+</html>
